@@ -1,0 +1,9 @@
+{
+  "name": "sellmycybertruck-site",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Mobile-first VIN + screenshot intake form for SellMyCybertruck.com",
+  "dependencies": {
+    "resend": "^4.0.0"
+  }
+}

@@ -1,0 +1,234 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#f2f2f2" />
+
+  <title>Sell My Cybertruck — Get a Cash Offer Fast</title>
+  <meta name="description" content="Get a cash offer for your Tesla Cybertruck. Submit your VIN + 2 screenshots and we’ll text you ASAP." />
+
+  <meta property="og:title" content="Sell My Cybertruck — Get a Cash Offer Fast" />
+  <meta property="og:description" content="Submit VIN + 2 screenshots. We’ll text you ASAP with a cash offer." />
+  <meta property="og:type" content="website" />
+
+  <link rel="stylesheet" href="./styles.css" />
+
+  <!--
+    CONFIG (edit these 2 Cloudinary values after you create an unsigned upload preset)
+    - cloudinaryCloudName: from your Cloudinary dashboard
+    - cloudinaryUploadPreset: your *unsigned* upload preset name
+  -->
+  <script>
+    window.__SMCT_CONFIG__ = {
+      cloudinaryCloudName: "YOUR_CLOUDINARY_CLOUD_NAME",
+      cloudinaryUploadPreset: "YOUR_UNSIGNED_UPLOAD_PRESET",
+      leadEndpoint: "/api/lead",
+      youtubeEmbedUrl: "https://www.youtube-nocookie.com/embed/FDGrEABWAEw?start=14&rel=0"
+    };
+  </script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="wrap topbar__inner">
+      <div class="brand">
+        <div class="brand__name">Sell My Cybertruck</div>
+        <div class="brand__tag">Cash offers • I text back ASAP</div>
+      </div>
+      <a class="chip" href="mailto:contact@onlyusedtesla.com">contact@onlyusedtesla.com</a>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="hero">
+      <h1>I’ll give you a cash offer for your Cybertruck.</h1>
+      <p class="hero__sub">
+        60 seconds. VIN + two screenshots. I’ll text you ASAP.
+      </p>
+
+      <div class="hero__badges" aria-label="What we need">
+        <span class="badge">17‑digit VIN</span>
+        <span class="badge">Loan / Title status</span>
+        <span class="badge">Foundation series?</span>
+        <span class="badge">2 screenshots</span>
+      </div>
+    </section>
+
+    <section class="card">
+      <form id="leadForm" novalidate>
+        <div class="section">
+          <h2>1) VIN</h2>
+          <p class="muted">Paste your 17‑digit VIN. We’ll validate it.</p>
+
+          <label class="field">
+            <span class="field__label">VIN (17 characters)</span>
+            <div class="vinRow">
+              <input
+                id="vin"
+                name="vin"
+                class="input input--vin"
+                placeholder="Enter VIN"
+                inputmode="latin"
+                autocomplete="off"
+                autocapitalize="characters"
+                spellcheck="false"
+                maxlength="17"
+                required
+              />
+              <div class="vinCount" aria-live="polite"><span id="vinCount">0</span>/17</div>
+            </div>
+            <span class="field__help">VINs don’t include I, O, or Q.</span>
+            <span class="error" id="vinError"></span>
+          </label>
+
+          <button type="button" id="bigVinBtn" class="btn btn--primary btn--xl">
+            Get my cash offer
+          </button>
+        </div>
+
+        <div id="restOfForm" class="hidden" aria-hidden="true">
+          <div class="divider"></div>
+
+          <div class="section">
+            <h2>2) Title / Foundation</h2>
+
+            <div class="grid">
+              <div class="radioGroup">
+                <div class="radioGroup__label">Do you have a loan or title in hand?</div>
+
+                <label class="radio">
+                  <input type="radio" name="titleStatus" value="title_in_hand" required />
+                  <span>Title in hand (no loan)</span>
+                </label>
+                <label class="radio">
+                  <input type="radio" name="titleStatus" value="financed_or_lien" />
+                  <span>Loan / lien (still financed)</span>
+                </label>
+                <label class="radio">
+                  <input type="radio" name="titleStatus" value="not_sure" />
+                  <span>Not sure</span>
+                </label>
+                <span class="error" id="titleError"></span>
+              </div>
+
+              <div class="radioGroup">
+                <div class="radioGroup__label">Is it a Foundation Series Cybertruck?</div>
+
+                <label class="radio">
+                  <input type="radio" name="foundation" value="yes" required />
+                  <span>Yes — Foundation Series</span>
+                </label>
+                <label class="radio">
+                  <input type="radio" name="foundation" value="no" />
+                  <span>No</span>
+                </label>
+                <label class="radio">
+                  <input type="radio" name="foundation" value="not_sure" />
+                  <span>Not sure</span>
+                </label>
+                <span class="error" id="foundationError"></span>
+              </div>
+            </div>
+          </div>
+
+          <div class="divider"></div>
+
+          <div class="section">
+            <h2>3) Your info</h2>
+
+            <label class="field">
+              <span class="field__label">Name</span>
+              <input id="name" name="name" class="input" placeholder="Your name" autocomplete="name" required />
+              <span class="error" id="nameError"></span>
+            </label>
+
+            <label class="field">
+              <span class="field__label">Mobile number</span>
+              <input
+                id="phone"
+                name="phone"
+                class="input"
+                placeholder="(555) 555‑5555"
+                inputmode="tel"
+                autocomplete="tel"
+                required
+              />
+              <span class="field__help">We’ll text you ASAP. No spam.</span>
+              <span class="error" id="phoneError"></span>
+            </label>
+
+            <label class="field">
+              <span class="field__label">Where is the truck located?</span>
+              <input id="location" name="location" class="input" placeholder="ZIP code or City, State" autocomplete="postal-code" required />
+              <span class="error" id="locationError"></span>
+            </label>
+          </div>
+
+          <div class="divider"></div>
+
+          <div class="section">
+            <h2>4) Upload 2 screenshots</h2>
+            <p class="muted">These help us price accurately and confirm Foundation / VIN / mileage.</p>
+
+            <div class="uploadGrid">
+              <label class="upload">
+                <span class="upload__title">Tesla app screenshot</span>
+                <span class="upload__sub">Tesla app → your Cybertruck → “Specs & Warranty” or “Software” (shows VIN & miles)</span>
+                <input id="shotApp" name="shotApp" type="file" accept="image/*" required />
+                <span class="upload__meta" id="shotAppMeta">No file chosen</span>
+                <span class="error" id="shotAppError"></span>
+              </label>
+
+              <label class="upload">
+                <span class="upload__title">Touchscreen screenshot</span>
+                <span class="upload__sub">In truck: Controls → Software (shows VIN + “Foundation Series” if applicable)</span>
+                <input id="shotScreen" name="shotScreen" type="file" accept="image/*" required />
+                <span class="upload__meta" id="shotScreenMeta">No file chosen</span>
+                <span class="error" id="shotScreenError"></span>
+              </label>
+            </div>
+
+            <div class="fineprint">
+              By submitting, you agree we can contact you by text about your Cybertruck offer.
+            </div>
+          </div>
+
+          <div class="section section--sticky">
+            <button type="submit" id="submitBtn" class="btn btn--primary btn--xl">
+              Submit & text me
+            </button>
+            <div class="status" id="status" role="status" aria-live="polite"></div>
+          </div>
+        </div>
+      </form>
+    </section>
+
+    <section class="card">
+      <h2>Credibility</h2>
+      <p class="muted">A YouTuber mentioned us — watch here:</p>
+      <div class="video">
+        <iframe
+          id="credVideo"
+          title="YouTube video"
+          width="560"
+          height="315"
+          frameborder="0"
+          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+          referrerpolicy="strict-origin-when-cross-origin"
+          allowfullscreen
+        ></iframe>
+      </div>
+    </section>
+
+    <footer class="footer">
+      <div class="footer__line">
+        <strong>Contact:</strong> <a href="mailto:contact@onlyusedtesla.com">contact@onlyusedtesla.com</a>
+      </div>
+      <div class="footer__line">I live in NYC.</div>
+      <div class="footer__line">Another project from <a href="https://onlyusedtesla.com/" target="_blank" rel="noreferrer">onlyusedtesla.com</a></div>
+    </footer>
+  </main>
+
+  <script src="./app.js" defer></script>
+</body>
+</html>
